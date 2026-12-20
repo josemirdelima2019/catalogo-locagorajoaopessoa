@@ -171,6 +171,47 @@ section{padding:56px 0}
 .cor i{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.15)}
 @media(min-width:860px){.avelloz-strip{grid-template-columns:1.2fr .8fr;align-items:center}}
 
+/* ---------- RITMO DE KM ---------- */
+.km{background:linear-gradient(160deg,var(--brand) 0%,var(--brand-deep) 62%);color:#fff;position:relative;overflow:hidden}
+.km::after{content:"";position:absolute;left:0;right:0;bottom:26px;height:6px;background:repeating-linear-gradient(90deg,var(--accent) 0 44px,transparent 44px 78px);opacity:.55;border-radius:3px}
+.km .lead{color:#d7e6ff}
+.km .lead strong{color:#fff}
+.km h2 .hl{color:var(--accent)}
+.km-options{display:grid;gap:12px;margin-top:32px}
+.km-opt{display:flex;align-items:center;gap:16px;text-align:left;font-family:inherit;color:#fff;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.25);border-radius:20px;padding:18px 20px;cursor:pointer;min-height:76px;transition:border-color .15s ease,background .15s ease}
+.km-opt:hover{border-color:rgba(255,255,255,.6)}
+.km-opt[aria-pressed="true"]{background:#fff;color:var(--accent-ink);border-color:var(--accent);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.km-opt .km-ico{flex:none;width:52px;height:52px;border-radius:16px;background:rgba(255,210,31,.18);color:var(--accent);display:grid;place-items:center}
+.km-opt[aria-pressed="true"] .km-ico{background:var(--accent);color:var(--accent-ink)}
+.km-opt .km-name{display:block;font-size:20px;font-weight:900;line-height:1.15}
+.km-opt .km-desc{display:block;font-size:15px;font-weight:600;color:#c2d8f8;margin-top:3px}
+.km-opt[aria-pressed="true"] .km-desc{color:var(--muted)}
+.km-opt .km-check{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;font-weight:900;font-size:16px;color:transparent}
+.km-opt[aria-pressed="true"] .km-check{background:var(--wa);border-color:var(--wa);color:#fff}
+.km-panel{margin-top:18px;background:rgba(3,23,63,.55);border:1.5px solid rgba(255,255,255,.22);border-radius:24px;padding:26px;display:grid;gap:22px;align-items:center}
+.km-gauge{text-align:center}
+.km-gauge svg{max-width:230px;width:100%;height:auto}
+.km-needle{transform-origin:100px 92px;transform:rotate(var(--needle,0deg));transition:transform .55s cubic-bezier(.34,1.4,.64,1)}
+@media (prefers-reduced-motion: reduce){.km-needle{transition:none}}
+.km-gauge .km-gauge-label{font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--accent);margin-top:2px}
+.km-panel h3{font-size:clamp(24px,5.5vw,32px);font-weight:900;line-height:1.12}
+.km-panel h3 .hl{color:var(--accent)}
+.km-gains{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:11px}
+.km-gains li{display:flex;gap:11px;align-items:flex-start;font-weight:600;color:#e6efff}
+.km-gains li svg{flex:none;margin-top:3px}
+.km-gains strong{color:#fff}
+.km-panel .btn{margin-top:24px}
+.km-note{margin:14px 0 0;color:#b9d2f7;font-size:15px;max-width:52ch}
+@media(min-width:860px){
+  .km-options{grid-template-columns:repeat(3,1fr)}
+  .km-opt{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}
+  .km-opt .km-check{margin:0;position:absolute}
+  .km-opt{position:relative}
+  .km-opt .km-check{top:18px;right:18px}
+  .km-panel{grid-template-columns:260px 1fr;padding:36px 40px}
+}
+@media(max-width:560px){.km-panel .btn{width:100%}}
+
 /* ---------- STEPS ---------- */
 .steps{display:grid;gap:16px;margin-top:34px;padding:0;list-style:none;counter-reset:step}
 .steps li{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;gap:18px;align-items:flex-start}
@@ -442,6 +483,61 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
+<!-- RITMO DE KM: benefício por faixa de uso, sem tabela fria -->
+<section class="km" id="ritmo-km">
+  <div class="wrap">
+    <span class="eyebrow">Seu ritmo de rua</span>
+    <h2 style="margin-top:14px">Quanto você roda? <span class="hl">A moto certa pro seu KM</span></h2>
+    <p class="lead">Toque no seu ritmo e veja o que você ganha. A <strong>faixa de KM e os valores do seu plano são confirmados no WhatsApp</strong>, antes de qualquer pagamento — você já chega na conversa com a indicação certa.</p>
+
+    <div class="km-options" role="group" aria-label="Escolha o seu ritmo de quilometragem">
+      <button class="km-opt" type="button" data-ritmo="leve" aria-pressed="false">
+        <span class="km-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 15l-3.6-3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="15" r="1.7" fill="currentColor"/></svg></span>
+        <span><span class="km-name">Ritmo leve</span><span class="km-desc">Poucos KM por dia, começando agora ou rodando de vez em quando</span></span>
+        <span class="km-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="km-opt" type="button" data-ritmo="app" aria-pressed="true">
+        <span class="km-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.4" stroke="currentColor" stroke-width="2.2"/><path d="M5.5 16V9a3 3 0 0 1 3-3h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 3.2 18.8 6l-3.3 2.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8 6H12a3 3 0 0 0-3 3v4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span><span class="km-name">Ritmo de app</span><span class="km-desc">iFood, Uber, 99 e delivery todo dia — quem vive da moto</span></span>
+        <span class="km-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="km-opt" type="button" data-ritmo="pesado" aria-pressed="false">
+        <span class="km-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2.5 4.8 13.2h5L8.6 21.5l8.6-11h-5.2l1-8Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span>
+        <span><span class="km-name">Ritmo pesado</span><span class="km-desc">KM alto, rua o dia todo, sem parar</span></span>
+        <span class="km-check" aria-hidden="true">✓</span>
+      </button>
+    </div>
+
+    <div class="km-panel">
+      <div class="km-gauge" aria-hidden="true">
+        <svg viewBox="0 0 200 118">
+          <path d="M22 96a82 82 0 0 1 156 0" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="13" stroke-linecap="round"/>
+          <path d="M22 96a82 82 0 0 1 156 0" fill="none" stroke="#ffd21f" stroke-width="13" stroke-linecap="round" stroke-dasharray="258" stroke-dashoffset="86" id="km-arc" style="transition:stroke-dashoffset .55s ease"/>
+          <g class="km-needle" id="km-needle" style="--needle:0deg">
+            <path d="M100 92 100 34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <circle cx="100" cy="92" r="9" fill="#ffd21f"/>
+          <circle cx="100" cy="92" r="4" fill="#062a75"/>
+        </svg>
+        <div class="km-gauge-label" id="km-gauge-label">Ritmo de app</div>
+      </div>
+      <div>
+        <h3 id="km-title">Pra quem vive da moto, <span class="hl">seminova pra sair hoje</span></h3>
+        <ul class="km-gains" id="km-gains">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#ffd21f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Comece a faturar hoje:</strong> seminova pronta na loja em Jaguaribe, retirada na hora com cadastro aprovado.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#ffd21f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Entrada que cabe no bolso:</strong> caução a partir de R$ 700, sem SPC/Serasa — só CNH categoria A ativa.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#ffd21f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Faixa de KM do seu tamanho:</strong> a gente confirma no WhatsApp a faixa e os valores pro seu ritmo de app, sem surpresa depois.</span></li>
+        </ul>
+        <a class="btn btn-wa" id="km-cta" href="#comecar" data-open-cpf data-moto="Indicação pelo meu ritmo de KM: app/delivery todo dia (confirmar faixa de KM e valores)">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.9 5.1 2.5 7.2L4 29l7.1-2.4c1.5.8 3.2 1.2 4.9 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3Zm5.9 16.9c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.3-4.3-.9-3.6-1.5-5.9-5-6.1-5.3-.2-.2-1.4-1.9-1.4-3.7s.9-2.6 1.2-3c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.8-.5.6c-.2.2-.4.4-.1.8.2.4 1 1.7 2.2 2.8 1.5 1.4 2.8 1.8 3.2 2 .4.2.7.2.9-.1l1.2-1.4c.3-.4.6-.3 1-.2l2.7 1.3c.4.2.7.3.8.5 0 .1 0 .8-.3 1.5Z"/></svg>
+          <span id="km-cta-text">Quero a indicação pro meu ritmo</span>
+        </a>
+        <p class="km-note">Sem entrada e sem CNH categoria A ativa, não há locação. A faixa de KM e os valores exatos são confirmados no WhatsApp (83) 99872-7628 antes de qualquer pagamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 2. COMO FUNCIONA (antes de pedir dados) -->
 <section id="como-funciona">
   <div class="wrap">
@@ -636,6 +732,10 @@ body.modal-open{overflow:hidden}
       <details>
         <summary>Quanto é o caução?</summary>
         <p>O caução é <strong>a partir de R$ 700</strong>. O valor exato depende da moto e do plano e é confirmado no WhatsApp antes de você pagar qualquer coisa.</p>
+      </details>
+      <details>
+        <summary>Como escolho pela faixa de KM?</summary>
+        <p>Na seção <strong>“Quanto você roda?”</strong> aqui do catálogo, toque no seu ritmo — leve, de app ou pesado — e chame no WhatsApp pelo botão dela. Sua mensagem já vai com o ritmo escolhido, e a gente confirma a <strong>faixa de KM e os valores do seu plano</strong> na conversa, antes de qualquer pagamento.</p>
       </details>
       <details>
         <summary>Onde fica a loja?</summary>
@@ -875,6 +975,64 @@ body.modal-open{overflow:hidden}
     if(ev.key==='Escape'&&modal.classList.contains('open')) fecharModal();
   });
   atualizar();
+})();
+
+// Ritmo de KM: seletor de benefício (só apresentação; faixa e valores são confirmados no WhatsApp)
+(function(){
+  var check='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#ffd21f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ritmos={
+    leve:{
+      label:'Ritmo leve', needle:'-58deg', arc:'205',
+      title:'Começando leve, <span class="hl">sem pagar por KM que você não roda</span>',
+      gains:[
+        '<strong>Seminova pra sair hoje:</strong> pronta na loja em Jaguaribe, sem esperar emplacamento.',
+        '<strong>Entrada a partir de R$ 700:</strong> caução acessível, sem SPC/Serasa — só CNH categoria A ativa.',
+        '<strong>Faixa de KM enxuta:</strong> a gente confirma no WhatsApp a faixa e os valores pro seu ritmo leve, sem surpresa depois.'
+      ],
+      moto:'Indicação pelo meu ritmo de KM: leve, poucos KM por dia (confirmar faixa de KM e valores)'
+    },
+    app:{
+      label:'Ritmo de app', needle:'0deg', arc:'86',
+      title:'Pra quem vive da moto, <span class="hl">seminova pra sair hoje</span>',
+      gains:[
+        '<strong>Comece a faturar hoje:</strong> seminova pronta na loja em Jaguaribe, retirada na hora com cadastro aprovado.',
+        '<strong>Entrada que cabe no bolso:</strong> caução a partir de R$ 700, sem SPC/Serasa — só CNH categoria A ativa.',
+        '<strong>Faixa de KM do seu tamanho:</strong> a gente confirma no WhatsApp a faixa e os valores pro seu ritmo de app, sem surpresa depois.'
+      ],
+      moto:'Indicação pelo meu ritmo de KM: app/delivery todo dia (confirmar faixa de KM e valores)'
+    },
+    pesado:{
+      label:'Ritmo pesado', needle:'58deg', arc:'8',
+      title:'KM alto pede moto à altura: <span class="hl">Avelloz 160, a alta estilo XRE 190</span>',
+      gains:[
+        '<strong>160 cilindradas, moto maior e alta:</strong> Avelloz 160 azul, vermelha ou preta — seminova pra sair hoje ou nova por reserva, conforme disponibilidade.',
+        '<strong>Reserva sem mistério:</strong> moto nova é paga, aguarda o emplacamento e a loja chama você pra retirar.',
+        '<strong>Faixa de KM pra quem não para:</strong> a gente confirma no WhatsApp a faixa e os valores pro seu ritmo pesado, sem surpresa depois.'
+      ],
+      moto:'Indicação pelo meu ritmo de KM: pesado, KM alto o dia todo — interesse na Avelloz 160 (confirmar faixa de KM e valores)'
+    }
+  };
+  var opts=document.querySelectorAll('.km-opt');
+  var title=document.getElementById('km-title');
+  var gains=document.getElementById('km-gains');
+  var label=document.getElementById('km-gauge-label');
+  var needle=document.getElementById('km-needle');
+  var arc=document.getElementById('km-arc');
+  var cta=document.getElementById('km-cta');
+  if(!opts.length||!title||!gains||!cta) return;
+  opts.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var r=ritmos[btn.getAttribute('data-ritmo')];
+      if(!r) return;
+      opts.forEach(function(o){o.setAttribute('aria-pressed',o===btn?'true':'false');});
+      title.innerHTML=r.title;
+      gains.innerHTML=r.gains.map(function(g){return '<li>'+check+'<span>'+g+'</span></li>';}).join('');
+      if(label) label.textContent=r.label;
+      if(needle) needle.style.setProperty('--needle',r.needle);
+      if(arc) arc.style.strokeDashoffset=r.arc;
+      cta.setAttribute('data-moto',r.moto);
+    });
+  });
 })();
 </script>
 </body>
